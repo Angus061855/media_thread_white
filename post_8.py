@@ -493,85 +493,8 @@ def generate_post(custom_topic):
 
 
 def post_to_threads(text):
-    text = clean_text(text)
-
-    if len(text) > 500:
-        text = text[:500]
-
-    print(
-        f"🚀 建立發文（{len(text)} 字元）"
-        f" | 預覽：{repr(text[:60])}"
-    )
-
-    create_url = (
-        f"https://graph.threads.net/v1.0/"
-        f"{THREADS_USER_ID}/threads"
-    )
-
-    data = {
-        "media_type": "TEXT",
-        "text": text,
-        "access_token": THREADS_TOKEN
-    }
-
-    res = requests.post(
-        create_url,
-        data=data,
-        timeout=30
-    ).json()
-
-    creation_id = res.get("id")
-
-    if not creation_id:
-        raise Exception(
-            f"建立 container 失敗：{res}"
-        )
-
-    time.sleep(8)
-
-    for attempt in range(3):
-        print(
-            f"📤 發布（第 {attempt + 1} 次）..."
-        )
-
-        pub_res = requests.post(
-            (
-                f"https://graph.threads.net/v1.0/"
-                f"{THREADS_USER_ID}/threads_publish"
-            ),
-            data={
-                "creation_id": creation_id,
-                "access_token": THREADS_TOKEN
-            },
-            timeout=30
-        ).json()
-
-        if pub_res.get("id"):
-            print(
-                f"✅ 發布成功：{pub_res['id']}"
-            )
-            return
-
-        elif pub_res.get(
-            "error",
-            {}
-        ).get(
-            "is_transient"
-        ):
-            print(
-                "暫時性錯誤，等待 15 秒..."
-            )
-
-            time.sleep(15)
-
-        else:
-            raise Exception(
-                f"發布失敗：{pub_res}"
-            )
-
-    raise Exception(
-        "發布失敗超過重試次數"
-    )
+    from threads_publish import publish_text
+    return publish_text(THREADS_USER_ID, THREADS_TOKEN, text)
 
 
 if __name__ == "__main__":
