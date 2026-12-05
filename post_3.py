@@ -16,14 +16,7 @@ NOTION_HEADERS = {
     "Content-Type": "application/json",
 }
 
-def send_telegram(message):
-    token = os.environ["TELEGRAM_TOKEN"]
-    chat_id = os.environ["TELEGRAM_CHAT_ID"]
-    requests.post(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        data={"chat_id": chat_id, "text": message},
-        timeout=30
-    )
+from telegram_notify import send_telegram
 
 def clean_text(text):
     text = re.sub(r'\n?-{2,}\n?', '\n', text)

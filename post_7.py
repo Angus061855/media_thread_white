@@ -163,21 +163,7 @@ WRITING_STYLES = {
 STYLE_NAMES = list(WRITING_STYLES.keys())
 
 
-def send_telegram(message):
-    token = os.environ["TELEGRAM_TOKEN"]
-    chat_id = os.environ["TELEGRAM_CHAT_ID"]
-
-    res = requests.post(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        data={
-            "chat_id": chat_id,
-            "text": message
-        },
-        timeout=30
-    )
-
-    print("Telegram 狀態碼：", res.status_code)
-    print("Telegram 回應：", res.text[:500])
+from telegram_notify import send_telegram
 
 
 def get_pending_topics():

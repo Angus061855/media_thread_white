@@ -56,14 +56,7 @@ EXAMPLE_POSTS = """
 她跟我說，哥我真的很想哭，因為我覺得我的人生就這樣毀了。
 """
 
-def send_telegram(message):
-    token = os.environ["TELEGRAM_TOKEN"]
-    chat_id = os.environ["TELEGRAM_CHAT_ID"]
-    requests.post(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        data={"chat_id": chat_id, "text": message},
-        timeout=30
-    )
+from telegram_notify import send_telegram
 
 def get_used_topics():
     url = f"https://api.notion.com/v1/databases/{NOTION_DATABASE_ID}/query"
